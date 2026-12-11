@@ -1,0 +1,266 @@
+TATACARA MENJALANKAN APLIKASI FORECASTING CPFR KAFE
+
+Dokumen ini menjelaskan cara menjalankan aplikasi di komputer lain.
+Aplikasi menggunakan Python, Streamlit, pandas, Plotly, SQLite, dan openpyxl.
+
+
+1. PERSIAPAN KOMPUTER
+
+A. Sistem operasi
+- Disarankan Windows 10 atau Windows 11.
+- Python 3.11 atau 3.12 disarankan.
+- Buka terminal PowerShell atau Command Prompt.
+
+B. Pastikan Python terpasang
+1. Buka PowerShell atau Command Prompt.
+2. Jalankan:
+
+   python --version
+
+3. Jika perintah tidak dikenali, instal Python dari python.org.
+4. Saat instalasi, centang opsi "Add Python to PATH".
+
+
+2. SIAPKAN FOLDER PROJECT
+
+Salin seluruh folder project ke komputer baru, misalnya:
+
+C:\Users\<NamaPengguna>\Downloads\forecasting-
+
+Pastikan folder tersebut berisi paling tidak:
+- app.py
+- preprocessing.py
+- forecasting.py
+- certainty.py
+- evaluation.py
+- database.py
+- config.yaml
+- requirements.txt
+- folder data
+- folder tests
+
+
+3. CARA MENJALANKAN DENGAN VS CODE
+
+A. Instal aplikasi pendukung
+1. Instal VS Code.
+2. Buka VS Code.
+3. Instal ekstensi Python dari Microsoft.
+
+B. Buka project
+1. Pilih menu File > Open Folder.
+2. Pilih folder forecasting-.
+
+C. Buat virtual environment
+Buka Terminal baru di VS Code. Pastikan terminal berada di folder project
+(folder yang berisi app.py), lalu jalankan:
+
+python -m venv .venv
+
+Jika perintah python tidak dikenali, coba:
+
+py -m venv .venv
+
+Perintah ini membuat folder .venv yang berisi Python terpisah untuk project.
+Jika folder .venv sudah ada, environment biasanya sudah dibuat dan tidak perlu
+dibuat ulang.
+
+D. Aktifkan virtual environment
+PowerShell:
+
+.\.venv\Scripts\Activate.ps1
+
+Jika PowerShell menolak eksekusi script, jalankan sekali:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Lalu jalankan lagi:
+
+.\.venv\Scripts\Activate.ps1
+
+Command Prompt:
+
+.venv\Scripts\activate.bat
+
+Setelah aktif, prompt terminal biasanya diawali dengan (.venv).
+
+E. Pasang paket
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+F. Jalankan aplikasi
+
+python -m streamlit run app.py
+
+Aplikasi akan terbuka di browser. Alamat default:
+
+http://localhost:8501
+
+Jika browser tidak terbuka otomatis, salin alamat tersebut ke browser.
+
+
+4. CARA MENJALANKAN TANPA VS CODE
+
+A. Buka folder project
+1. Buka File Explorer.
+2. Masuk ke folder project forecasting-.
+3. Klik alamat folder pada bagian atas File Explorer.
+4. Ketik cmd lalu tekan Enter.
+
+B. Buat virtual environment
+Pastikan Command Prompt terbuka di folder project yang berisi app.py, lalu jalankan:
+
+python -m venv .venv
+
+Jika perintah python tidak dikenali, coba:
+
+py -m venv .venv
+
+Jika folder .venv sudah ada, environment biasanya sudah dibuat dan tidak perlu
+dibuat ulang.
+
+C. Aktifkan environment
+Untuk Command Prompt:
+
+.venv\Scripts\activate.bat
+
+Untuk PowerShell:
+
+.\.venv\Scripts\Activate.ps1
+
+D. Pasang paket
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+E. Jalankan aplikasi
+
+python -m streamlit run app.py
+
+Atau, tanpa mengaktifkan environment:
+
+.venv\Scripts\python.exe -m streamlit run app.py
+
+Buka browser dan kunjungi:
+
+http://localhost:8501
+
+
+5. MENGHENTIKAN ATAU MEMBUKA ULANG
+
+Untuk menghentikan aplikasi:
+- Fokuskan terminal.
+- Tekan Ctrl+C.
+
+Untuk membuka ulang aplikasi:
+1. Masuk ke folder project.
+2. Aktifkan .venv jika belum aktif.
+3. Jalankan:
+
+   python -m streamlit run app.py
+
+
+6. PENGGUNAAN APLIKASI
+
+Halaman 1 - Upload dan preprocessing
+- Unggah file CSV atau Excel.
+- Kolom wajib:
+  tanggal
+  id_barang
+  nama_barang
+  jumlah_permintaan
+- Kolom opsional:
+  kategori
+  satuan
+  stok
+- Aplikasi akan memvalidasi data, menghapus duplikat persis, menandai outlier,
+  mengagregasi permintaan per minggu, dan menandai minggu terakhir yang belum lengkap.
+
+Halaman 2 - Hasil
+- Menampilkan prediksi satu minggu berikutnya untuk setiap barang.
+- Menampilkan satuan, CF, kategori CF, dan rincian evidence.
+- Hasil dapat diekspor sebagai CSV.
+
+Halaman 3 - Evaluasi
+- Menampilkan grafik aktual dan prediksi.
+- Menampilkan MAE, MSE, distribusi CF, galat persentase,
+  dan indikasi overstock, stockout, atau sesuai.
+
+Halaman 4 - Pengaturan
+- Mengubah bobot MB dan MD.
+- Mengubah ambang evidence.
+- Mengubah ambang kategori CF.
+- Perubahan disimpan ke config.yaml.
+
+
+7. DATA CONTOH
+
+Data contoh tersedia di:
+
+data\contoh_permintaan_kafe.csv
+
+Atau gunakan tombol "Gunakan data contoh dummy" pada halaman Upload.
+
+Untuk data Excel milik pengguna, pastikan nama kolom sesuai kolom wajib di atas.
+Baris yang memiliki tanggal, id barang, nama barang, atau jumlah permintaan tidak valid
+dapat ditolak atau diperlihatkan sebagai ringkasan pembersihan.
+
+
+8. DATABASE
+
+Database SQLite otomatis disimpan di:
+
+data\app.db
+
+Aplikasi membuat tabel dan mengakses database melalui database.py.
+Mengunggah ulang data yang sama tidak menggandakan permintaan yang sama.
+
+
+9. MENJALANKAN TES
+
+Dengan VS Code atau tanpa VS Code, buka terminal di folder project lalu jalankan:
+
+.venv\Scripts\python.exe -m pytest -q
+
+Juga dapat menggunakan:
+
+python -m pytest -q
+
+Pastikan virtual environment aktif jika menggunakan python tersebut.
+
+
+10. MASALAH UMUM
+
+A. streamlit tidak dikenali
+Jalankan:
+
+python -m pip install -r requirements.txt
+
+B. Error openpyxl saat membuka Excel
+Jalankan:
+
+python -m pip install openpyxl
+
+C. Port 8501 sudah digunakan
+Jalankan pada port lain:
+
+python -m streamlit run app.py --server.port 8502
+
+D. Tidak dapat membuka karena "Execution Policy"
+Gunakan Command Prompt, atau jalankan:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Lalu aktifkan virtual environment PowerShell.
+
+E. Error paket atau environment
+Coba buat environment baru:
+
+rmdir /s /q .venv
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Catatan: jangan jalankan "rmdir" jika .venv berisi environment yang masih ingin dipakai.
+Untuk hapus environment lama secara manual, gunakan File Explorer untuk menghapus folder .venv.

@@ -1,0 +1,22 @@
+certainty_weights:
+  E1:
+    met_mb: 0.8
+    met_md: 0.2
+  E2:
+    met_mb: 0.8
+    met_md: 0.2
+  E3:
+    met_mb: 0.6
+    met_md: 0.2
+  not_met_mb: 0.2
+  not_met_md: 0.6
+evidence_thresholds:
+  completeness: 0.9
+  completeness_weeks: 12
+  coefficient_variation: 0.2
+  stability_min_data: 2
+  mape: 0.2
+  forecast_window: 4
+certainty_categories:
+  tinggi_min: 0.8
+  sedang_min: 0.5
