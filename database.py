@@ -1,3 +1,6 @@
+import os
+os.makedirs("data", exist_ok=True)
+
 import json
 import sqlite3
 from pathlib import Path
